@@ -56,12 +56,17 @@ gists/stories (stage 2).
   generation testing showed the pidgin was too shallow -- almost every
   example was a proper-English sentence with a single interjection word
   (omo/chai/nawa), not real pidgin grammar woven into the sentence.
-- Stage 1 v2 (current): added 50 new examples (25 topics x 2) with GENUINE
-  pidgin integration (dey/don/na/wahala/oga/comot/waka/chop/sha woven into
-  the grammar, not tacked on), oversampled 6x (300 total) and mixed into
-  the v1 set (1800 examples total, ~17% genuinely pidgin-integrated) --
-  enough representation to actually shift the learned style, not just a
-  token few examples diluted into 1500.
+- Stage 1 v2: added 50 new examples (25 topics x 2) with GENUINE pidgin
+  integration, oversampled 6x (300 total) and mixed into the v1 set (1800
+  total, ~17% genuinely pidgin-integrated). Retrained and tested -- output
+  was STILL mostly proper English with an interjection word, because 17%
+  wasn't enough to outweigh the other 83% of the training set (the model
+  just learned the majority pattern, as designed).
+- Stage 1 v3 (current): wrote 50 more pidgin-integrated examples (100
+  unique pidgin examples total now), oversampled 8x (800), and DOWNSAMPLED
+  v1 from 1500 to 700 so pidgin-integrated examples are the MAJORITY of
+  the set (800/1500 = 53.3%), not a minority slice. Needs a retrain + a
+  fresh inference test to confirm this actually lands.
 
 ## Roadmap
 
