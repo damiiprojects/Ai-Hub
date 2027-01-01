@@ -1,208 +1,71 @@
----
-base_model: unsloth/Qwen2.5-7B-Instruct-unsloth-bnb-4bit
-library_name: peft
-pipeline_tag: text-generation
-tags:
-- base_model:adapter:unsloth/Qwen2.5-7B-Instruct-unsloth-bnb-4bit
-- lora
-- transformers
-- unsloth
----
-
-# Model Card for Model ID
-
-<!-- Provide a quick summary of what the model is/does. -->
-
-
-
-## Model Details
-
-### Model Description
-
-<!-- Provide a longer summary of what this model is. -->
-
-
-
-- **Developed by:** [More Information Needed]
-- **Funded by [optional]:** [More Information Needed]
-- **Shared by [optional]:** [More Information Needed]
-- **Model type:** [More Information Needed]
-- **Language(s) (NLP):** [More Information Needed]
-- **License:** [More Information Needed]
-- **Finetuned from model [optional]:** [More Information Needed]
-
-### Model Sources [optional]
-
-<!-- Provide the basic links for the model. -->
-
-- **Repository:** [More Information Needed]
-- **Paper [optional]:** [More Information Needed]
-- **Demo [optional]:** [More Information Needed]
-
-## Uses
-
-<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->
-
-### Direct Use
-
-<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->
-
-[More Information Needed]
-
-### Downstream Use [optional]
-
-<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->
-
-[More Information Needed]
-
-### Out-of-Scope Use
-
-<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->
-
-[More Information Needed]
-
-## Bias, Risks, and Limitations
-
-<!-- This section is meant to convey both technical and sociotechnical limitations. -->
-
-[More Information Needed]
-
-### Recommendations
-
-<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->
-
-Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.
-
-## How to Get Started with the Model
-
-Use the code below to get started with the model.
-
-[More Information Needed]
-
-## Training Details
-
-### Training Data
-
-<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->
-
-[More Information Needed]
-
-### Training Procedure
-
-<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->
-
-#### Preprocessing [optional]
-
-[More Information Needed]
-
-
-#### Training Hyperparameters
-
-- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->
-
-#### Speeds, Sizes, Times [optional]
-
-<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->
-
-[More Information Needed]
-
-## Evaluation
-
-<!-- This section describes the evaluation protocols and provides the results. -->
-
-### Testing Data, Factors & Metrics
-
-#### Testing Data
-
-<!-- This should link to a Dataset Card if possible. -->
-
-[More Information Needed]
-
-#### Factors
-
-<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->
-
-[More Information Needed]
-
-#### Metrics
-
-<!-- These are the evaluation metrics being used, ideally with a description of why. -->
-
-[More Information Needed]
-
-### Results
-
-[More Information Needed]
-
-#### Summary
-
-
-
-## Model Examination [optional]
-
-<!-- Relevant interpretability work for the model goes here -->
-
-[More Information Needed]
-
-## Environmental Impact
-
-<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
-
-Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).
-
-- **Hardware Type:** [More Information Needed]
-- **Hours used:** [More Information Needed]
-- **Cloud Provider:** [More Information Needed]
-- **Compute Region:** [More Information Needed]
-- **Carbon Emitted:** [More Information Needed]
-
-## Technical Specifications [optional]
-
-### Model Architecture and Objective
-
-[More Information Needed]
-
-### Compute Infrastructure
-
-[More Information Needed]
-
-#### Hardware
-
-[More Information Needed]
-
-#### Software
-
-[More Information Needed]
-
-## Citation [optional]
-
-<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->
-
-**BibTeX:**
-
-[More Information Needed]
-
-**APA:**
-
-[More Information Needed]
-
-## Glossary [optional]
-
-<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->
-
-[More Information Needed]
-
-## More Information [optional]
-
-[More Information Needed]
-
-## Model Card Authors [optional]
-
-[More Information Needed]
-
-## Model Card Contact
-
-[More Information Needed]
-### Framework versions
-
-- PEFT 0.21.2
+# Ai-Hub -- GistMe
+
+A small LoRA fine-tune of Qwen2.5-7B-Instruct, trained to write/talk the
+way JMU actually talks -- first single sentences (stage 1), later full
+gists/stories (stage 2).
+
+## Files
+
+- `stage1_voice_examples.jsonl` -- the stage-1 training data: one JSON
+  object per line, `{"topic": "...", "target": "..."}`. `target` is a
+  single sentence in the target voice/rhythm.
+- `adapter_config.json` / `adapter_model.safetensors` -- the trained LoRA
+  adapter (peft format), base model `Qwen/Qwen2.5-7B-Instruct`, loaded
+  via Unsloth. Attach with `peft.PeftModel.from_pretrained(base_model,
+  ".")` after loading the base model.
+
+## Voice/rhythm rules (the core spec -- keep these precise)
+
+- **Register-switching in one breath**: proper English, clipped
+  shorthand, Nigerian pidgin, and slang mixed together, the way someone
+  TELLS something tired-but-still-into-it, never the way someone WRITES
+  it.
+- **Real pidgin, integrated into the grammar** -- not just an English
+  sentence with one interjection word (omo/chai/nawa) tacked on. Words
+  like "dey", "don", "na", "wahala", "oga", "comot", "waka", "chop",
+  "sha", "abeg", "wetin" belong INSIDE the sentence structure, the way
+  "Omooo guyyy, i reach my usual spot, but one bum don dey sit there
+  alreadyy" does it -- copy the FLOW of pidgin and weave it into normal
+  English, don't just sprinkle a favorite word on top of a fully English
+  sentence.
+- **Rhythm/pauses**: stretch the last word right before a pause (e.g.
+  "againnn", "tireddd"); a pause starts a new sentence/clause, only as
+  much as fits in one breath; a "break word" (a stretched word alone,
+  e.g. "guyyy") replaces a conjunction entirely.
+- **Favorite words**: "abt", "cuz", "omo"/"omoo", "sha sha", "b4", "ehn"
+  -- swapped in wherever they fit.
+- **Trim**: once the point is made, stop elaborating -- summarize or move
+  on.
+- **Omo/omoo**: short "omo mehn" = mild disaffection; one long stretched
+  "omoooo" = genuinely at a loss for words about something that
+  happened/will happen/was just heard.
+- **Emoji**: match the real specific feeling, and can land MID-sentence
+  (right after the clause that earned it), not only at the end.
+- **React first, then narrate**: often lead with the judgment/reaction
+  ("NEPA na rubbish i swrrr") before telling what happened.
+- **Verbal tics can repeat**: a genuinely worked-up person repeats their
+  own emphasis phrase within one telling -- natural, not a flaw.
+- A full **gist** opens directly into the story itself (the real first
+  beat, not a summary), and sustains this same voice/rhythm across 600-800
+  words, improvising concrete details freely.
+
+## Dataset history
+
+- Stage 1 v1: 1500 hand-written examples (750 topics x 2), built to cover
+  the rhythm/pause/emoji/trim rules. Worked well for rhythm, but real
+  generation testing showed the pidgin was too shallow -- almost every
+  example was a proper-English sentence with a single interjection word
+  (omo/chai/nawa), not real pidgin grammar woven into the sentence.
+- Stage 1 v2 (current): added 50 new examples (25 topics x 2) with GENUINE
+  pidgin integration (dey/don/na/wahala/oga/comot/waka/chop/sha woven into
+  the grammar, not tacked on), oversampled 6x (300 total) and mixed into
+  the v1 set (1800 examples total, ~17% genuinely pidgin-integrated) --
+  enough representation to actually shift the learned style, not just a
+  token few examples diluted into 1500.
+
+## Roadmap
+
+1. **Stage 1** (this data): voice/rhythm at single-sentence scale.
+2. **Stage 2** (next): extend to full gists/stories, 600-800 words,
+   opening directly into the story, same voice/rhythm sustained across a
+   much longer, freely improvised narrative.
