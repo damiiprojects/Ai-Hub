@@ -62,11 +62,23 @@ gists/stories (stage 2).
   was STILL mostly proper English with an interjection word, because 17%
   wasn't enough to outweigh the other 83% of the training set (the model
   just learned the majority pattern, as designed).
-- Stage 1 v3 (current): wrote 50 more pidgin-integrated examples (100
-  unique pidgin examples total now), oversampled 8x (800), and DOWNSAMPLED
-  v1 from 1500 to 700 so pidgin-integrated examples are the MAJORITY of
-  the set (800/1500 = 53.3%), not a minority slice. Needs a retrain + a
-  fresh inference test to confirm this actually lands.
+- Stage 1 v3: wrote 50 more pidgin-integrated examples (100 unique pidgin
+  examples total), oversampled 8x (800), DOWNSAMPLED v1 to 700 so pidgin
+  is the MAJORITY (53.3%). Retrained -- this worked: real pidgin grammar
+  showed up in generation, not just interjections.
+- A separate "English-feel" branch (proper English + Nigerian vocabulary,
+  no pidgin grammar) was tried and retired -- JMU's real target turned out
+  to be richer, more natural PIDGIN, not a lighter non-pidgin register.
+  That branch's files/adapter have been removed from this repo.
+- Stage 1 v4 (current): added a 3rd batch of pidgin examples (20 topics,
+  `pidgin_natural` style) written in a much LESS templated, more natural
+  multi-clause gist-flow style (4 of them straight from JMU's own real
+  messages) instead of the rigid "topic-ing, omo adj-ing, emoji" template
+  batches 1-2 used. These are now the heaviest-weighted slice (25.5% of
+  940 total), batch1+2 reduced to supporting weight (42.6%), old v1
+  classic kept as a small minority (31.9%) purely so the DPO "reward
+  pidgin / punish plain English" contrast still has matching SFT support.
+  DPO pairs expanded from 50 to 70 (20 new, matched to the batch3 topics).
 
 ## Roadmap
 
